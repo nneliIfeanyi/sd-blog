@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#005751" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/favicon-32x32.png" sizes="32x32" />
+  <link rel="icon" href="icons/favicon-16x16.png" sizes="16x16" />
+  <title>New Post — SD Blog</title>
+
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/bootstrap-icons/bootstrap-icons.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- ============================= -->
+  <!-- HEADER                         -->
+  <!-- ============================= -->
+  <header class="app-header sticky-top">
+    <nav class="navbar navbar-expand-md">
+      <div class="container-fluid px-3 px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-mark"><i class="bi bi-journal"></i></span>
+          <span class="brand-title">Suleja Disciples</span>
+        </a>
+        <a href="index.html" class="btn btn-outline-secondary btn-sm ms-auto rounded-pill">
+          <i class="bi bi-arrow-left me-1"></i>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============================= -->
+  <!-- MAIN CONTENT                   -->
+  <!-- ============================= -->
+  <main class="flex-grow-1" style="background: var(--ink-surface);">
+    <div class="container py-4 py-md-5" id="pageContent" style="max-width: 760px;">
+
+      <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1" id="pageHeading" style="font-family: var(--font-ui);">Write a new post</h1>
+        <p class="text-muted mb-0" id="pageSubheading">Published posts show up immediately in the reader's blog list.
+        </p>
+      </div>
+
+      <!-- Status alert (success / error), hidden until needed -->
+      <div id="formAlert" class="alert d-none" role="alert"></div>
+
+      <form id="postForm" class="article-card" novalidate>
+        <div class="article-body">
+
+          <div class="row g-3">
+
+            <div class="col-12">
+              <label for="title" class="form-label fw-semibold">Title</label>
+              <input type="text" class="form-control" id="title" name="title" required maxlength="255" />
+              <div class="invalid-feedback">Please enter a title.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="author" class="form-label fw-semibold">Author</label>
+              <input type="text" class="form-control" id="author" name="author" required maxlength="150" />
+              <div class="invalid-feedback">Please enter an author name.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="category" class="form-label fw-semibold">Category</label>
+              <select class="form-select" id="category" name="category" required>
+                <option value="" selected disabled>Choose a category…</option>
+                <option>Discipleship</option>
+                <option>Marriage</option>
+                <option>Salvation</option>
+                <option>Leadership</option>
+                <option>Christian Living</option>
+                <option>Christian Service</option>
+              </select>
+              <div class="invalid-feedback">Please choose a category.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="datePosted" class="form-label fw-semibold">Date posted</label>
+              <input type="date" class="form-control" id="datePosted" name="datePosted" required />
+              <div class="invalid-feedback">Please choose a date.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="readingTime" class="form-label fw-semibold">
+                Reading time <span class="text-muted fw-normal">(minutes)</span>
+              </label>
+              <input type="number" class="form-control" id="readingTime" name="readingTime" min="1" max="60"
+                placeholder="Auto-estimated if left blank" />
+            </div>
+
+            <div class="col-12">
+              <label for="thumbnail" class="form-label fw-semibold">
+                Thumbnail image URL <span class="text-muted fw-normal">(optional)</span>
+              </label>
+              <input type="url" class="form-control" id="thumbnail" name="thumbnail"
+                placeholder="https://example.com/image.jpg" />
+            </div>
+
+            <div class="col-12">
+              <label for="excerpt" class="form-label fw-semibold">
+                Excerpt <span class="text-muted fw-normal">(optional)</span>
+              </label>
+              <textarea class="form-control" id="excerpt" name="excerpt" rows="2" maxlength="500"
+                placeholder="A one or two sentence teaser…"></textarea>
+            </div>
+
+            <div class="col-12">
+              <label for="content" class="form-label fw-semibold">Content</label>
+              <textarea class="form-control" id="content" name="content" rows="12" required
+                placeholder="<p>Start writing…</p>"></textarea>
+              <div class="form-text">
+                Basic HTML is supported: <code>&lt;p&gt;</code>, <code>&lt;h3&gt;</code>,
+                <code>&lt;ul&gt;/&lt;ol&gt;/&lt;li&gt;</code>, <code>&lt;blockquote&gt;</code>.
+              </div>
+              <div class="invalid-feedback">Please write some content for the post.</div>
+            </div>
+
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <a href="index.html" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary rounded-pill px-4" id="submitBtn">
+              <span id="submitLabel"><i class="bi bi-send me-1" id="submitIcon"></i><span id="submitText">Publish
+                  post</span></span>
+              <span id="submitSpinner" class="spinner-border spinner-border-sm d-none" role="status"
+                aria-hidden="true"></span>
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============================= -->
+  <!-- PASSWORD GATE MODAL            -->
+  <!-- No backdrop dimming (per request) and no way to dismiss without   -->
+  <!-- the correct password: no close button, no backdrop click,        -->
+  <!-- no Esc key.                                                       -->
+  <!-- ============================= -->
+  <div class="modal fade" id="passwordModal" data-bs-backdrop="false" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="passwordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-4 border border-3 border-primary rounded-3">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="empty-icon" style="width:44px;height:44px;font-size:1.1rem;margin-bottom:0;">
+              <i class="bi bi-shield-lock"></i>
+            </span>
+            <div>
+              <h5 class="mb-0" id="passwordModalLabel">Enter password to continue</h5>
+              <small class="text-muted">Required to create or edit posts.</small>
+            </div>
+          </div>
+
+          <form id="passwordForm" novalidate>
+            <label for="gatePassword" class="form-label fw-semibold visually-hidden">Password</label>
+            <input type="password" class="form-control" id="gatePassword" name="gatePassword" placeholder="Password"
+              autocomplete="current-password" required autofocus />
+            <div id="gatePasswordError" class="text-danger small mt-2 d-none">
+              <i class="bi bi-exclamation-circle me-1"></i><span id="gatePasswordErrorMsg">Incorrect password.</span>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-3">
+              <a href="index.html" class="btn btn-outline-secondary rounded-pill px-3">Cancel</a>
+              <button type="submit" class="btn btn-primary rounded-pill px-4" id="unlockBtn">
+                <span id="unlockLabel"><i class="bi bi-unlock me-1"></i>Unlock</span>
+                <span id="unlockSpinner" class="spinner-border spinner-border-sm d-none" role="status"
+                  aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!-- FOOTER                         -->
+  <!-- ============================= -->
+  <footer class="app-footer">
+    <div class="container-fluid px-3 px-md-4 py-3">
+      <div class="text-center">
+        <small class="text-muted">&copy; 2026 Suleja Disciples. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+
+  <script>
+    // -----------------------------------------------------------------
+    // Add / Edit post form
+    // -----------------------------------------------------------------
+    const form = document.getElementById('postForm');
+    const alertBox = document.getElementById('formAlert');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitLabel = document.getElementById('submitLabel');
+    const submitText = document.getElementById('submitText');
+    const submitIcon = document.getElementById('submitIcon');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const pageContent = document.getElementById('pageContent');
+
+    const params = new URLSearchParams(window.location.search);
+    const editingId = params.get('id');
+    const isEditMode = Boolean(editingId);
+    let isUnlocked = false;
+
+    // -----------------------------------------------------------------
+    // Password gate — shown before the add/edit form is usable
+    // -----------------------------------------------------------------
+    const passwordModalEl = document.getElementById('passwordModal');
+    const passwordForm = document.getElementById('passwordForm');
+    const gatePasswordInput = document.getElementById('gatePassword');
+    const gatePasswordError = document.getElementById('gatePasswordError');
+    const gatePasswordErrorMsg = document.getElementById('gatePasswordErrorMsg');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const unlockLabel = document.getElementById('unlockLabel');
+    const unlockSpinner = document.getElementById('unlockSpinner');
+
+    const passwordModal = new bootstrap.Modal(passwordModalEl, {
+      backdrop: false,
+      keyboard: false,
+    });
+
+    function lockPage() {
+      isUnlocked = false;
+      if (pageContent) {
+        pageContent.classList.add('content-locked');
+      }
+      setFormDisabled(true);
+    }
+
+    function unlockPage() {
+      isUnlocked = true;
+      if (pageContent) {
+        pageContent.classList.remove('content-locked');
+      }
+      setFormDisabled(false);
+    }
+
+    function setUnlockLoading(isLoading) {
+      unlockBtn.disabled = isLoading;
+      unlockLabel.classList.toggle('d-none', isLoading);
+      unlockSpinner.classList.toggle('d-none', !isLoading);
+    }
+
+    passwordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      gatePasswordError.classList.add('d-none');
+      setUnlockLoading(true);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/auth.php`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: gatePasswordInput.value }),
+        });
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || 'Incorrect password.');
+        }
+
+        passwordModal.hide();
+        unlockPage();
+
+        // Only load post data / set defaults once access is granted
+        if (isEditMode) {
+          initEditMode();
+        } else {
+          document.getElementById('datePosted').valueAsDate = new Date();
+        }
+      } catch (err) {
+        gatePasswordErrorMsg.textContent = err.message;
+        gatePasswordError.classList.remove('d-none');
+        gatePasswordInput.value = '';
+        gatePasswordInput.focus();
+      } finally {
+        setUnlockLoading(false);
+      }
+    });
+
+    // Lock immediately on page load; nothing below is reachable until
+    // the password modal is passed.
+    window.addEventListener('load', () => {
+      lockPage();
+      passwordModal.show();
+      gatePasswordInput.focus();
+    });
+
+    function showAlert(message, type) {
+      alertBox.className = `alert alert-${type}`;
+      alertBox.textContent = message;
+      alertBox.classList.remove('d-none');
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitLabel.classList.toggle('d-none', isLoading);
+      submitSpinner.classList.toggle('d-none', !isLoading);
+    }
+
+    function setFormDisabled(disabled) {
+      Array.from(form.elements).forEach((el) => { el.disabled = disabled; });
+    }
+
+    async function initEditMode() {
+      if (!isUnlocked) {
+        return;
+      }
+
+      document.getElementById('pageHeading').textContent = 'Edit post';
+      document.getElementById('pageSubheading').textContent = 'Update the content and metadata, then save your changes.';
+      submitIcon.className = 'bi bi-check-lg me-1';
+      submitText.textContent = 'Save changes';
+
+      setFormDisabled(true);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/posts.php?id=${editingId}`);
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || 'Post not found.');
+        }
+
+        const post = result.data;
+        document.getElementById('title').value = post.title;
+        document.getElementById('author').value = post.author;
+        document.getElementById('category').value = post.category;
+        document.getElementById('datePosted').value = post.date;
+        document.getElementById('readingTime').value = post.readingTime || '';
+        document.getElementById('thumbnail').value = post.thumbnail || '';
+        document.getElementById('excerpt').value = post.excerpt || '';
+        document.getElementById('content').value = post.content.trim();
+      } catch (err) {
+        showAlert(`Couldn't load this post: ${err.message}`, 'danger');
+      } finally {
+        setFormDisabled(false);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!isUnlocked) {
+        showAlert('Please enter the correct password to continue.', 'warning');
+        passwordModal.show();
+        gatePasswordInput.focus();
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        e.stopPropagation();
+        form.classList.add('was-validated');
+        return;
+      }
+
+      const payload = {
+        title: document.getElementById('title').value.trim(),
+        author: document.getElementById('author').value.trim(),
+        category: document.getElementById('category').value,
+        date: document.getElementById('datePosted').value,
+        readingTime: document.getElementById('readingTime').value || undefined,
+        thumbnail: document.getElementById('thumbnail').value.trim() || undefined,
+        excerpt: document.getElementById('excerpt').value.trim() || undefined,
+        content: document.getElementById('content').value.trim(),
+      };
+
+      setLoading(true);
+      alertBox.classList.add('d-none');
+
+      const url = isEditMode
+        ? `${API_BASE_URL}/posts.php?id=${editingId}`
+        : `${API_BASE_URL}/posts.php`;
+      const method = isEditMode ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || 'Something went wrong.');
+        }
+
+        showAlert(
+          isEditMode ? 'Changes saved! Redirecting to the reader…' : 'Post published! Redirecting to the reader…',
+          'success'
+        );
+        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+      } catch (err) {
+        showAlert(`Couldn't save this post: ${err.message}`, 'danger');
+        setLoading(false);
+      }
+    });
+  </script>
+
+
+
+
+
+  <!--<script>
+    // -----------------------------------------------------------------
+    // Add / Edit post form
+    // -----------------------------------------------------------------
+    const form = document.getElementById('postForm');
+    const alertBox = document.getElementById('formAlert');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitLabel = document.getElementById('submitLabel');
+    const submitText = document.getElementById('submitText');
+    const submitIcon = document.getElementById('submitIcon');
+    const submitSpinner = document.getElementById('submitSpinner');
+
+    const params = new URLSearchParams(window.location.search);
+    const editingId = params.get('id');
+    const isEditMode = Boolean(editingId);
+
+    function showAlert(message, type) {
+      alertBox.className = `alert alert-${type}`;
+      alertBox.textContent = message;
+      alertBox.classList.remove('d-none');
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitLabel.classList.toggle('d-none', isLoading);
+      submitSpinner.classList.toggle('d-none', !isLoading);
+    }
+
+    function setFormDisabled(disabled) {
+      Array.from(form.elements).forEach((el) => { el.disabled = disabled; });
+    }
+
+    async function initEditMode() {
+      document.getElementById('pageHeading').textContent = 'Edit post';
+      document.getElementById('pageSubheading').textContent = 'Update the content and metadata, then save your changes.';
+      submitIcon.className = 'bi bi-check-lg me-1';
+      submitText.textContent = 'Save changes';
+
+      setFormDisabled(true);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/posts.php?id=${editingId}`);
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || 'Post not found.');
+        }
+
+        const post = result.data;
+        document.getElementById('title').value = post.title;
+        document.getElementById('author').value = post.author;
+        document.getElementById('category').value = post.category;
+        document.getElementById('datePosted').value = post.date;
+        document.getElementById('readingTime').value = post.readingTime || '';
+        document.getElementById('thumbnail').value = post.thumbnail || '';
+        document.getElementById('excerpt').value = post.excerpt || '';
+        document.getElementById('content').value = post.content.trim();
+      } catch (err) {
+        showAlert(`Couldn't load this post: ${err.message}`, 'danger');
+      } finally {
+        setFormDisabled(false);
+      }
+    }
+
+    if (isEditMode) {
+      initEditMode();
+    } else {
+      // Default the date field to today for convenience when creating a new post
+      document.getElementById('datePosted').valueAsDate = new Date();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        e.stopPropagation();
+        form.classList.add('was-validated');
+        return;
+      }
+
+      const payload = {
+        title: document.getElementById('title').value.trim(),
+        author: document.getElementById('author').value.trim(),
+        category: document.getElementById('category').value,
+        date: document.getElementById('datePosted').value,
+        readingTime: document.getElementById('readingTime').value || undefined,
+        thumbnail: document.getElementById('thumbnail').value.trim() || undefined,
+        excerpt: document.getElementById('excerpt').value.trim() || undefined,
+        content: document.getElementById('content').value.trim(),
+      };
+
+      setLoading(true);
+      alertBox.classList.add('d-none');
+
+      const url = isEditMode
+        ? `${API_BASE_URL}/posts.php?id=${editingId}`
+        : `${API_BASE_URL}/posts.php`;
+      const method = isEditMode ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || 'Something went wrong.');
+        }
+
+        showAlert(
+          isEditMode ? 'Changes saved! Redirecting to the reader…' : 'Post published! Redirecting to the reader…',
+          'success'
+        );
+        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+      } catch (err) {
+        showAlert(`Couldn't save this post: ${err.message}`, 'danger');
+        setLoading(false);
+      }
+    });
+  </script>-->
+</body>
+
+</html>
